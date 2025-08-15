@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Calculator</title>
+
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1877f2;
+            margin-bottom: 30px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #145dbf;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Calculator</h1>
+
+        <input id="first_num" type="number" placeholder="Enter first number">
+        <input id="sec_num" type="number" placeholder="Enter second number">
+
+        <select id="operation">
+            <option value="+">Add (+)</option>
+            <option value="-">Subtract (-)</option>
+            <option value="*">Multiply (*)</option>
+            <option value="/">Divide (/)</option>
+        </select>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            const first_num = parseFloat(document.getElementById("first_num").value);
+            const sec_num = parseFloat(document.getElementById("sec_num").value);
+            const operation = document.getElementById("operation").value;
+
+            let result;
+
+            if (operation === "+") {
+                result = first_num + sec_num;
+            } else if (operation === "-") {
+                result = first_num - sec_num;
+            } else if (operation === "*") {
+                result = first_num * sec_num;
+            } else if (operation === "/") {
+                if (sec_num === 0) {
+                    result = "Cannot divide by 0!";
+                } else {
+                    result = first_num / sec_num;
+                }
+            } else {
+                result = "Invalid operation";
+            }
+
+            document.getElementById("output").innerText = result;
+        }
+    </script>
+</body>
+</html>
+
